@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.trash/
+*.tmp
+*.swp 

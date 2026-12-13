@@ -19,4 +19,5 @@ screenshots/*.tmp
 *.txt
 !dvwa-low/passwords.txt
 !pikachu/passwords.txt
-.idea
+.idea/
+.vscode/

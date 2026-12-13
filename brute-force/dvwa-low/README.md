@@ -109,47 +109,31 @@ Welcome to the password protected area admin
 1. 浏览器登录 DVWA，设 security=low；
 2. F12 抓请求，记录 URL、 表单参数、Cookie；
 3. 手动输对一次，记录成功关键字；
-4. 写 solve.py 复现，输出：
-   [+] 成功! 用户名=admin 密码=admin
+4. 写 solve.py 复现
 5. 关键代码：
 ```python
-# COOKIE 的参数中间不要有空格，多个参数间用分号；隔开
-COOKIE = 'PHPSESSID=5hec33rjdbbjh4d6pbm10imae5; security=low'
-USERNAME = 'admin'
-PASSWORDS = 'passwords.txt'
+resp = requests.post(TARGET_URL, data=data, cookies=COOKIES)  
+  
+# 从响应里提取<pre> 标签内容  
+soup = BeautifulSoup(resp.text,"html.parser")  
+pre = soup.find("pre")
+```
+6. 运行脚本，想执行什么命令就传什么
 
-params = {"username": USERNAME, "password": password, "Login": "Login"}
-r = requests.get(TARGET, params=params, headers=headers)
-if "Welcome to the password protected area" in r.text:
-   print("found:", pwd)
-```
-6. 运行脚本，密码password命中。
-```bash
-[-] 失败:1:123456
-[+] 成功:admin：password
-```
 
 ## 7. 漏洞原理
-- 服务端对每次登录请求独立校验，无失败计数；
-- 无速率限制、无账户锁定、无验证码，无token；
-- 失败响应稳定，攻击者可自动判断成功/失败；
-- 口令空间小（弱口令），字典可覆盖。
+- 对用户的输入完全信任，没有进行过滤和转义
+
 
 ## 8. 危害说明
-- 弱口令账户可被直接接管
-- 结合社工字典可大幅提高命中率
-- 若为管理员账户，可导致整站失陷
+- 容易被植入恶意程序
 
 ## 9. 修复建议
-1. **强制强口令策略**：禁止弱口令注册/设置，增大口令空间，字典失效；
-2. **增加失败次数限制**：同一账号/IP 连续失败 N 次后锁定一段时间。
-3. **增加登录失败限速**：如每 IP 每分钟 5 次，拖慢爆破；
-4. **引入验证码**：增加自动化成本，失败若干次后强制人机校验。
-5. **加入 CSRF Token**：每次请求携带一次性 Token，防止重放。
+1. 初期可以黑名单过滤，但是黑名单总也列不全
+2. 正确的应该是“白名单+转义”双保险
 
 
 ## 10. 复盘与坑
-- 坑 1：Burp Suite用的不够熟练，Grep-Match 开始找不到在哪里设置；
-- 坑 2：写脚本的时候把Cookie参数中间留了空格，导致脚本运行失败，一直爆破不出来
-- 学到：自己动手写脚本，把之前学习的Python知识给串联复习了一遍，不会的再翻笔记，真正的把知识给记住了；
-- 下次改进：多多动手实操。
+- 坑 1：把元字符整个知识体系复习了一遍，了解的更加深刻每个字符的含义
+- 坑 2：打暴力破解是get请求，这次自己查资料写的POST请求脚本，语法上略有小瑕疵，继续努力
+- 学到：学到了BeautifulSoup库，拿网站源码，很有帮助，以及python基础语法的 字符串，元祖，字典相互转换，把之前的知识串联起来

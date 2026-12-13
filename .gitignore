@@ -1,6 +1,7 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+.obsidian/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 .obsidian/cache
@@ -8,3 +9,14 @@ desktop.ini
 .trash/
 *.tmp
 *.swp 
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+screenshots/*.tmp
+*.txt
+!dvwa-low/passwords.txt
+!pikachu/passwords.txt
+.idea

